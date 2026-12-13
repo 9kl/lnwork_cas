@@ -1,0 +1,34 @@
+:root {
+  color-scheme: dark;
+  --cas-bg: #0b1020;
+  --cas-nav: #090e1b;
+  --cas-surface: #111827;
+  --cas-surface-alt: #182235;
+  --cas-border: #334155;
+  --cas-control-border: #64748b;
+  --cas-text: #e5e7eb;
+  --cas-muted: #a8b5c7;
+  --cas-primary: #2563eb;
+  --cas-link: #93c5fd;
+  --cas-success: #6ee7b7;
+  --cas-warning: #fcd34d;
+  --cas-danger: #fda4af;
+  --cas-danger-bg: #481c2a;
+  --cas-danger-border: #b6425d;
+  --cas-warning-bg: #453414;
+  --cas-warning-border: #a57b21;
+  --cas-radius: 10px;
+  --cas-control-radius: 6px;
+  --cas-control-height: 40px;
+  --cas-compact-height: 32px;
+  --cas-table-header-height: 44px;
+  --cas-table-row-height: 56px;
+  --cas-overlay-padding: 24px;
+  --cas-gap: 16px;
+  --cas-content-padding: 16px;
+  --cas-content-padding-mobile: 10px;
+  --cas-sidebar-width: 240px;
+  --cas-sidebar-rail-width: 72px;
+  --cas-brand-height: 76px;
+  --cas-header-height: 68px;
+}

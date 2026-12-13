@@ -1,0 +1,104 @@
+# 领数云统一身份认证服务端 (lnwork_cas) 配置文件模板
+# 生产部署建议复制为 config.local.yml 并通过环境变量注入敏感密钥。
+
+app:
+  name: lnwork_cas
+  title: 领数云统一身份认证中心
+
+server:
+  host: 0.0.0.0
+  web_port: 8443
+  # 反向代理部署在 HTTPS 后方时设为 true，为 CAS_TGC Cookie 开启 Secure 属性
+  cookie_secure: false
+  # 信任 X-Forwarded-For / X-Real-IP 的代理跳数（0 表示不信任代理头，直连模式）
+  trusted_proxy_hops: 1
+  # 允许的浏览器 Origin 列表（开发期可留空表示仅允许同源；生产可配置明确域名）
+  cors_allowed_origins: []
+
+database:
+  # 生产环境使用 PostgreSQL (psycopg 3)：
+  # postgresql+psycopg://postgres:password@127.0.0.1:5432/lnwork_cas
+  # 本地快速体验可使用 SQLite，或通过环境变量 LNWORK_CAS_DATABASE_URL 覆盖
+  url: sqlite:///data/lnwork_cas.db
+  pool_size: 15
+  max_overflow: 10
+  pool_recycle: 1800
+  pool_timeout: 10
+  echo: false
+
+auth:
+  # 会话与 Cookie HMAC 签名密钥（至少 32 字节），建议用 LNWORK_CAS_SESSION_SECRET 覆盖
+  session_secret: ""
+  # 初始超级管理员账号（仅数据库无任何用户时创建）
+  admin_username: admin
+  # 初始超级管理员密码（留空则启动时自动生成一次性强密码并输出到控制台，建议用 LNWORK_CAS_ADMIN_PASSWORD 覆盖）
+  admin_password: ""
+  # 初始管理员首次登录是否必须修改密码
+  admin_must_change_password: false
+
+sm2:
+  # 是否启用前端 SM2 非对称加密传输（后端通过 /api/public/config 动态下发公钥）
+  enabled: true
+  # 64位十六进制私钥（32字节）；可运行 `lnwork-cas --generate-sm2-key` 生成，或用 LNWORK_CAS_SM2_PRIVATE_KEY 覆盖
+  private_key: ""
+  # 128位十六进制非压缩公钥（不含 04 前缀，前端自动补 04），或用 LNWORK_CAS_SM2_PUBLIC_KEY 覆盖
+  public_key: ""
+
+cas:
+  # SSO 会话（TGC）有效期（秒），默认 24 小时
+  sso_session_ttl: 86400
+  # 勾选“记住登录”时的 SSO 会话有效期（秒），默认 7 天
+  sso_remember_ttl: 604800
+  # 单次服务票据（ST）有效期（秒），默认 120 秒（建议不超过 300 秒）
+  service_ticket_ttl: 120
+  # 强制改密专用临时令牌有效期（秒），默认 15 分钟
+  password_change_token_ttl: 900
+  # 单点登出（SLO）回调 HTTP 超时时间（秒）
+  slo_timeout: 3.0
+  # 后台清理过期票据/会话/验证码的周期（秒）
+  cleanup_interval: 60
+
+security:
+  # 密码最短长度（8–64）
+  password_min_length: 8
+  # 密码最长长度（32–128）
+  password_max_length: 64
+  # 密码有效期（天），0 表示永不过期
+  password_max_age_days: 90
+  # 密码临期提醒天数（提前多少天提示用户修改密码）
+  password_warn_days: 14
+  # 历史密码不可重复次数（0 表示不限制）
+  password_history_count: 5
+  # 管理员创建/重置用户时生成的动态临时密码长度（10–24）
+  temp_password_length: 12
+  # 动态临时密码有效期（小时，1–168）
+  temp_password_ttl_hours: 24
+  # 连续登录失败达到此次数后要求图形验证码
+  captcha_threshold: 3
+  # 图形验证码有效期（秒）
+  captcha_ttl: 300
+  # 连续登录失败达到此次数后锁定账号
+  lockout_threshold: 5
+  # 账号锁定时长（分钟）
+  lockout_duration_minutes: 30
+  # 单 IP 15 分钟内最大登录失败次数（防撞库）
+  ip_rate_limit_max_failures: 30
+  # 请求频率限流（每分钟单 IP 最大请求次数，防高频爆破与资源耗尽）
+  rate_limit_login_per_minute: 10
+  rate_limit_captcha_per_minute: 20
+  rate_limit_change_password_per_minute: 10
+  rate_limit_authorized_per_minute: 60
+
+branding:
+  site_title: 领数云统一身份认证
+  portal_title: 领数云开放平台
+  copyright: 成都领数云科技有限公司
+  support_text: ""
+  login_tips: "1、用户名不区分大小写；2、首次登录或密码过期后须立即修改密码；3、忘记密码请联系系统管理员重置动态临时密码。"
+
+assets:
+  # 静态资源根目录（自动包含 backgrounds/ 与 icons/ 子目录）；
+  # 部署人员直接将图片/MP4 放入对应目录即可在管理台点选，生产环境可用 Nginx 直接代理此目录。
+  dir: data/assets
+  # 对外静态资源 URL 前缀（与 Nginx location 保持一致）
+  url_prefix: /assets

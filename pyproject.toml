@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel>=0.44.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lnwork_cas"
+version = "1.0.0"
+description = "领数云统一身份认证服务端 (CAS 3.0)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0,<7.0",
+    "Twisted>=24.0.0,<27.0.0",
+    "SQLAlchemy>=2.0.0,<3.0.0",
+    "psycopg[binary]>=3.1.0,<4.0.0",
+    "gmssl>=3.2.1,<4.0.0",
+    "Pillow>=10.0.0,<13.0.0",
+    "urllib3>=2.2.0,<3.0.0",
+]
+
+[project.scripts]
+lnwork-cas = "lnwork_cas.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0,<10.0.0",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+link-mode = "copy"
+
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lnwork_cas", "lnwork_cas.*"]
+namespaces = false
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+lnwork_cas = ["config.yml", "logger.conf", "web/ui/*", "web/ui/assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
