@@ -105,6 +105,11 @@ class BuildPy(_build_py):
         ]
 
     def run(self) -> None:
+        if not Path("src/lnwork_cas/web/ui/index.html").is_file():
+            raise RuntimeError(
+                "Missing built Vue UI (src/lnwork_cas/web/ui/index.html). "
+                "Run `cd frontend && npm ci && npm run build` before packaging."
+            )
         super().run()
         for module_name in COMPILED_MODULES:
             leaked = Path(self.build_lib).joinpath(*module_name.split(".")).with_suffix(".py")

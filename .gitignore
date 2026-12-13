@@ -16,6 +16,5 @@ logs/
 config.local.yml
 frontend/node_modules/
 frontend/dist/
-src/lnwork_cas/web/ui/
 .DS_Store
 Thumbs.db
