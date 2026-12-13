@@ -9,6 +9,8 @@ import { useAuthStore } from '../stores/auth';
 import { confirmAction } from '../components/confirm';
 import PasswordDrawer from '../components/PasswordDrawer.vue';
 import suiningLogo from '../themes/zitonggou/assets/suining-logo.jpg';
+import darkTechBg from '../themes/dark-tech/assets/portal-bg.jpg';
+import lightEnterpriseBg from '../themes/light-enterprise/assets/portal-bg.jpg';
 
 const router = useRouter();
 const auth = useAuthStore();
@@ -34,10 +36,22 @@ const portalTitle = computed(
 );
 
 const bgStyle = computed(() => {
-  if (!isZitonggou.value) return {};
-  const bg = '/assets/backgrounds/zitonggou-portal-bg.jpg';
+  if (isZitonggou.value) {
+    return {
+      backgroundImage: `linear-gradient(155deg, rgba(6, 24, 48, 0.78), rgba(8, 38, 66, 0.84)), url(/assets/backgrounds/zitonggou-portal-bg.jpg)`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    };
+  }
+  if (isLight.value) {
+    return {
+      backgroundImage: `url(${lightEnterpriseBg})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    };
+  }
   return {
-    backgroundImage: `linear-gradient(155deg, rgba(6, 24, 48, 0.78), rgba(8, 38, 66, 0.84)), url(${bg})`,
+    backgroundImage: `linear-gradient(180deg, rgba(7, 14, 29, 0.45), rgba(7, 14, 29, 0.76)), url(${darkTechBg})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
   };

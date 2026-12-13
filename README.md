@@ -73,5 +73,6 @@ location /assets/ {
 
 ## 文档
 
+- [部署与运维手册](docs/deployment.md)
 - [系统架构与安全设计](docs/architecture.md)
 - [CAS 3.0 协议与业务系统接入指南](docs/cas-protocol.md)

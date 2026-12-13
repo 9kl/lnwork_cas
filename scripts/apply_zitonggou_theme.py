@@ -137,8 +137,14 @@ def main() -> None:
             except Exception:
                 bgs = {}
         bgs.pop("water-classic", None)
-        bgs.setdefault("dark-tech", {"login_bg": "", "portal_bg": ""})
-        bgs.setdefault("light-enterprise", {"login_bg": "", "portal_bg": ""})
+        bgs["dark-tech"] = {
+            "login_bg": "dark-tech-login-bg.jpg",
+            "portal_bg": "dark-tech-portal-bg.jpg",
+        }
+        bgs["light-enterprise"] = {
+            "login_bg": "light-enterprise-login-bg.jpg",
+            "portal_bg": "light-enterprise-portal-bg.jpg",
+        }
         bgs["zitonggou"] = {
             "login_bg": "zitonggou-login-bg.png",
             "portal_bg": "zitonggou-portal-video.mp4",
